@@ -100,7 +100,7 @@
         <div class="about-grid">
           <div class="about-text">
             <p>I own products <strong>end-to-end</strong> — from architecture and Kotlin/Jetpack Compose development, through Play Store submission, AdMob &amp; in-app monetization, to post-launch maintenance and performance tuning.</p>
-            <p>Beyond the app itself, I build the <strong>platform around it</strong>: a Compose Multiplatform app sharing UI and logic between Android and iOS; a full-stack offline-first farm system (Android, Spring Boot API, Django web platform) with conflict-resolving sync; and Adroit, a multi-module Android library released to Maven Central by a GitHub Actions pipeline with nightly emulator tests.</p>
+            <p>Beyond the app itself, I build the <strong>platform around it</strong>: a Compose Multiplatform app sharing UI and logic between Android and iOS; a full-stack offline-first farm system (Android, Spring Boot API, Django web platform) with conflict-resolving sync; and Adroit, a multi-module Android library for ads and in-app purchases, released to Maven Central by a GitHub Actions pipeline. Most recently, at SharkStack, I built three Kotlin and Compose apps on top of it: Photo Recovery, Phone Cleaner and Al Quran.</p>
             <p>I care about <strong>clean, testable architecture</strong> (Clean / MVVM / MVI) and about using AI agents responsibly: every agent task in my projects starts from written rules and an architecture doc, and ends with build, tests, lint and a reviewed diff. I hold a Master of Information Technology from Bahauddin Zakariya University, where I graduated top of my batch with a gold medal.</p>
           </div>
           <aside class="facts" aria-label="Quick facts">
@@ -162,7 +162,7 @@
               <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-2.3-5.7L15 9h7V2l-2.9 2.9A10 10 0 0 0 12 2zm-1 5v6l5 3 .8-1.4-3.8-2.3V7H11z"/></svg></span>
               <div><h3>CI/CD &amp; GitHub</h3><p class="service-sub">Pipelines that build, test and release</p></div>
             </div>
-            <p>GitHub Actions for PR checks, nightly emulator test matrices and signed releases to Maven Central.</p>
+            <p>GitHub Actions for PR checks, nightly emulator tests and signed releases to Maven Central.</p>
             <ul class="tags"><li>GitHub Actions</li><li>Android emulator CI</li><li>Maven Central release</li><li>Dependabot</li><li>detekt / lint</li><li>Pull requests &amp; reviews</li></ul>
           </article>
           <article class="service-card" style="--c:#38bdf8">
@@ -209,6 +209,7 @@
 
         <div class="filters" role="group" aria-label="Filter projects">
           <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="sharkstack" aria-pressed="false">SharkStack</button>
           <button class="chip" type="button" data-filter="kmp" aria-pressed="false">Multiplatform</button>
           <button class="chip" type="button" data-filter="platform" aria-pressed="false">Libraries &amp; CI</button>
           <button class="chip" type="button" data-filter="fullstack" aria-pressed="false">Full-stack</button>
@@ -250,18 +251,18 @@
           </article>
 
           <!-- Adroit -->
-          <article class="project-card" data-tags="platform" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details for Adroit">
+          <article class="project-card" data-tags="sharkstack platform" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details for Adroit">
             <div class="project-thumb"><img src="assets/img/projects/adroit.jpg" alt="Adroit library: Kotlin code that initializes ads and shows a Compose banner" loading="lazy" width="1200" height="900"></div>
             <div class="project-body">
-              <h3>Adroit — Android Ads Library</h3>
-              <p>Multi-module AdMob library on Maven Central, with a full GitHub Actions pipeline.</p>
-              <ul class="tags small"><li>Library</li><li>GitHub Actions</li><li>Maven Central</li></ul>
+              <h3>Adroit — Ads &amp; Billing Library</h3>
+              <p>AdMob and in-app purchase library on Maven Central, used in my SharkStack apps.</p>
+              <ul class="tags small"><li>AdMob</li><li>Play Billing</li><li>Maven Central</li></ul>
               <span class="project-more">View details →</span>
             </div>
             <div class="project-detail" hidden>
-              <h3 class="pd-title">Adroit — AdMob for Android, in a few lines of Kotlin</h3>
-              <p class="pd-role"><strong>My role:</strong> Creator and sole maintainer. The source repository is private; the artifacts are public on Maven Central (<code>io.github.thesobiaakbar:adroit-*</code>) under Apache 2.0.</p>
-              <p class="pd-desc">A library that wraps the Google Mobile Ads Next-Gen SDK and Google's consent SDK (UMP) behind one small API for both XML and Jetpack Compose apps. Apps list their ads in one Kotlin file and can tune every ad from Firebase without a new release.</p>
+              <h3 class="pd-title">Adroit — AdMob &amp; in-app purchases, in a few lines of Kotlin</h3>
+              <p class="pd-role"><strong>My role:</strong> Creator and sole maintainer; built during my time at SharkStack. The source repository is private; the artifacts are public on Maven Central (<code>io.github.thesobiaakbar:adroit-*</code>) under Apache 2.0.</p>
+              <p class="pd-desc">A library that wraps the Google Mobile Ads Next-Gen SDK and Google's consent SDK (UMP) behind one small API for both XML and Jetpack Compose apps. A matching set of billing modules handles subscriptions, one-time products and paywalls. Apps list their ads and paywalls in Kotlin and can tune them from Firebase without a new release.</p>
               <h4>Key features</h4>
               <ul class="pd-list">
                 <li>Every AdMob format: banner, native, interstitial, rewarded, rewarded interstitial and app open</li>
@@ -269,32 +270,34 @@
                 <li>Per-ad remote control from Firebase Remote Config: unit IDs, formats, counters, timers, frequency</li>
                 <li>Lifecycle-safe banners and native ads, leak-checked with LeakCanary; rewards granted exactly once</li>
                 <li>No Google types in the public API, enforced with Kotlin explicit API mode and API dump checks</li>
-                <li>Ten modules: core, views, compose, firebase, testing, plus matching in-app billing modules</li>
+                <li>Adroit Billing: products, entitlements and paywalls for Compose and XML, with demo billing for debug builds and fakes for tests</li>
+                <li>Twelve modules covering ads, billing, Remote Config, in-app updates and testing</li>
               </ul>
               <h4>CI/CD with GitHub Actions</h4>
               <ul class="pd-list">
                 <li><strong>CI</strong> on every push and pull request: build, tests, lint, docs check and a script that blocks forbidden code patterns</li>
-                <li><strong>Instrumentation</strong>: nightly emulator test matrix on API 24 and 36, including an R8-minified build</li>
+                <li><strong>Instrumentation</strong>: on-demand emulator test matrix on API 24 and 36, including an R8-minified build</li>
                 <li><strong>Release</strong>: signed bundle to the Maven Central Portal, GitHub Packages and a GitHub release</li>
                 <li>Actions pinned to commit SHAs, Dependabot updates and a pull request template</li>
               </ul>
               <h4>Tech</h4>
               <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>XML Views</li><li>Gradle build-logic</li><li>GitHub Actions</li><li>Robolectric</li><li>Firebase</li></ul>
+              <p class="pd-links"><a href="https://thesobiaakbar.github.io/adroit-docs/" target="_blank" rel="noopener">Documentation</a></p>
             </div>
           </article>
 
           <!-- Photo Recovery -->
-          <article class="project-card" data-tags="platform" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details for Photo Recovery">
+          <article class="project-card" data-tags="sharkstack platform android" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details for Photo Recovery">
             <div class="project-thumb"><img src="assets/img/projects/photo-recovery.jpg" alt="Photo Recovery app: home, recovered files and settings screens" loading="lazy" width="1200" height="900"></div>
             <div class="project-body">
               <h3>Photo Recovery</h3>
               <p>React Native app rebuilt in Kotlin &amp; Compose: modular, offline, 16 languages.</p>
-              <ul class="tags small"><li>Multi-module</li><li>MVI</li><li>Emulator CI</li></ul>
+              <ul class="tags small"><li>SharkStack</li><li>MVI</li><li>On Google Play</li></ul>
               <span class="project-more">View details →</span>
             </div>
             <div class="project-detail" hidden>
               <h3 class="pd-title">Photo Recovery — Kotlin &amp; Compose rebuild</h3>
-              <p class="pd-role"><strong>My role:</strong> Sole developer (private repository) — architecture, build setup, features, tests and CI.</p>
+              <p class="pd-role"><strong>My role:</strong> Sole developer of the Kotlin rebuild at SharkStack (private repository) — architecture, build setup, features, tests, ads, billing and CI.</p>
               <p class="pd-desc">A rebuild of an existing React Native app in Kotlin and Jetpack Compose. It scans device storage for images, videos, audio and documents and copies recoverable files to a restored folder — entirely on the device, working in airplane mode.</p>
               <h4>Key features</h4>
               <ul class="pd-list">
@@ -303,6 +306,7 @@
                 <li>No file, name or path ever leaves the device</li>
                 <li>16 languages including right-to-left Arabic and Urdu</li>
                 <li>Accessibility audit tests per screen: English, Arabic, 200% text, 320dp and tablet widths</li>
+                <li>Subscriptions, paywalls and ads through my Adroit library, tuned from Firebase Remote Config</li>
               </ul>
               <h4>Architecture &amp; delivery</h4>
               <ul class="pd-list">
@@ -312,7 +316,76 @@
                 <li>GitHub Actions: build, unit tests and detekt on CI, plus an end-to-end workflow on an Android emulator</li>
               </ul>
               <h4>Tech</h4>
-              <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Hilt</li><li>Navigation (type-safe)</li><li>DataStore</li><li>Coil 3</li><li>Media3</li><li>Roborazzi</li><li>GitHub Actions</li></ul>
+              <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Hilt</li><li>Navigation (type-safe)</li><li>DataStore</li><li>Coil 3</li><li>Media3</li><li>Roborazzi</li><li>Adroit</li><li>Firebase</li><li>GitHub Actions</li></ul>
+              <p class="pd-links"><a href="https://play.google.com/store/apps/details?id=com.photorecoverymobileapp" target="_blank" rel="noopener">Play Store</a></p>
+            </div>
+          </article>
+
+          <!-- Phone Cleaner -->
+          <article class="project-card" data-tags="sharkstack android" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details for Phone Cleaner">
+            <div class="project-thumb"><img src="assets/img/projects/phone-cleaner.jpg" alt="Phone Cleaner app: storage dashboard, device tools and video cleaning screens" loading="lazy" width="1200" height="900"></div>
+            <div class="project-body">
+              <h3>Phone Cleaner</h3>
+              <p>React Native app rebuilt in Kotlin &amp; Compose: storage cleaning and device tools, 20 languages.</p>
+              <ul class="tags small"><li>SharkStack</li><li>Room migrations</li><li>MVI</li></ul>
+              <span class="project-more">View details →</span>
+            </div>
+            <div class="project-detail" hidden>
+              <h3 class="pd-title">Phone Cleaner — Kotlin &amp; Compose rebuild</h3>
+              <p class="pd-role"><strong>My role:</strong> Sole developer of the Kotlin rebuild at SharkStack (private repository) — architecture, features, tests, ads and billing.</p>
+              <p class="pd-desc">A storage and device-health utility rebuilt from an existing React Native app. It finds junk, similar photos, large videos, duplicates and WhatsApp media, and adds device tools, with every scan and cleanup running on the device.</p>
+              <h4>Key features</h4>
+              <ul class="pd-list">
+                <li>Junk, photo, video, duplicate and WhatsApp media cleaning</li>
+                <li>Device tools: battery, device info, speaker clean, automatic tests, speed test and data usage</li>
+                <li>Space counts as freed only after each deletion is verified; unknown values say “unavailable”, never zero</li>
+                <li>No all-files access: works through MediaStore and the Storage Access Framework</li>
+                <li>Light and dark themes, 20 languages including right-to-left Arabic and Urdu</li>
+              </ul>
+              <h4>Architecture &amp; delivery</h4>
+              <ul class="pd-list">
+                <li>Clean Architecture with MVI; pure-Kotlin <code>:cleaner:domain</code> and <code>:tools:domain</code> with separate Android engines</li>
+                <li>Module boundaries enforced by the build: a feature that depends on an engine fails to configure</li>
+                <li>Room database carried over from the old app, with eight hand-written migrations, so existing users keep their data</li>
+                <li>1,800+ automated tests; GitHub Actions for build, unit tests, detekt and nightly emulator tests</li>
+                <li>Ads and subscriptions through my Adroit library, tuned from Firebase Remote Config</li>
+              </ul>
+              <h4>Tech</h4>
+              <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Hilt</li><li>Room</li><li>DataStore</li><li>Coroutines &amp; Flow</li><li>Adroit</li><li>Firebase</li><li>GitHub Actions</li></ul>
+            </div>
+          </article>
+
+          <!-- Al Quran -->
+          <article class="project-card" data-tags="sharkstack android" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details for Al Quran">
+            <div class="project-thumb"><img src="assets/img/projects/quran.jpg" alt="Al Quran app: surah list, verse-by-verse reader and prayer times screens" loading="lazy" width="1200" height="900"></div>
+            <div class="project-body">
+              <h3>Al Quran</h3>
+              <p>Quran reading and listening, prayer times, Qibla and Hijri calendar, designed for IndoPak readers.</p>
+              <ul class="tags small"><li>SharkStack</li><li>Media3 audio</li><li>Offline-first</li></ul>
+              <span class="project-more">View details →</span>
+            </div>
+            <div class="project-detail" hidden>
+              <h3 class="pd-title">Al Quran — Quran, Prayer Times &amp; Qibla</h3>
+              <p class="pd-role"><strong>My role:</strong> Sole developer at SharkStack (private repository) — data pipeline, architecture, features and tests. In development, not yet released.</p>
+              <p class="pd-desc">A Quran app for IndoPak readers. It draws the 13-line Taj mushaf on screen from structured data instead of scanned pages, line for line with the printed edition. Reading, search, translations, prayer times and the calendar all work offline.</p>
+              <h4>Key features</h4>
+              <ul class="pd-list">
+                <li>13-line mushaf pages, a book view with turning pages, and verse-by-verse reading</li>
+                <li>Six reciters with word-by-word highlighting, repeat ranges, downloads and background playback</li>
+                <li>Urdu, English and Hindi translations; search by surah, para, reference or word</li>
+                <li>Offline prayer times with alerts, Qibla compass, Hijri calendar, Islamic events and a Ramadan timetable</li>
+                <li>Wazaif, duas and durood; interface in English, Urdu, Arabic and Hindi</li>
+              </ul>
+              <h4>Architecture &amp; delivery</h4>
+              <ul class="pd-list">
+                <li>Clean Architecture with MVI; pure-Kotlin domain modules for the Quran and for prayer times</li>
+                <li>Python tools build the read-only Quran database and stop if any source check fails</li>
+                <li>Media3 playback service behind a domain interface; one alarm plan for prayers and Ramadan</li>
+                <li>No ads on any screen showing Quran or dua text, or while a recitation plays</li>
+                <li>700+ automated tests; GitHub Actions for build, unit tests and detekt</li>
+              </ul>
+              <h4>Tech</h4>
+              <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Hilt</li><li>Room</li><li>DataStore</li><li>Media3</li><li>Python</li><li>Adroit</li><li>Firebase</li><li>GitHub Actions</li></ul>
             </div>
           </article>
 
@@ -565,6 +638,14 @@
         <p class="section-sub">Four years shipping and monetizing Android apps, from junior developer to senior engineer.</p>
         <ol class="timeline">
           <li class="timeline-item">
+            <div class="t-date">2026 · 3 months</div>
+            <div class="t-body">
+              <h3>Android Developer</h3>
+              <p class="t-org">SharkStack · Lahore, Pakistan</p>
+              <p>Rebuilt Photo Recovery and Phone Cleaner from React Native in Kotlin and Compose, built the Al Quran app from scratch, and created Adroit, an AdMob and in-app billing library; all three apps run their ads on it.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
             <div class="t-date">Jan 2026 – Apr 2026</div>
             <div class="t-body">
               <h3>Sr. Android Engineer</h3>
@@ -601,7 +682,7 @@
             <div class="t-body">
               <h3>Android, Multiplatform &amp; Full-stack Developer</h3>
               <p class="t-org">Independent &amp; freelance projects</p>
-              <p>AI Aura (Compose Multiplatform), the Adroit library with its GitHub Actions release pipeline, the Photo Recovery rebuild, and the Sheep Pro system (Android, Spring Boot, Django).</p>
+              <p>AI Aura (Compose Multiplatform) and the Sheep Pro system (Android, Spring Boot, Django).</p>
             </div>
           </li>
         </ol>

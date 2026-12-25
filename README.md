@@ -28,7 +28,7 @@ Then open http://localhost:8000 (or just double-click `index.html`).
 ## Edit
 
 - **Text and links** → `index.html`
-- **Add a project** → copy one `<article class="project-card">` block in `index.html`, add a 1200×900 image to `assets/img/projects/`, and set `data-tags` to match a filter chip (`ai`, `productivity`, `media`, `fullstack`).
+- **Add a project** → copy one `<article class="project-card">` block in `index.html`, add a 1200×900 image to `assets/img/projects/`, and set `data-tags` to match a filter chip (`sharkstack`, `kmp`, `platform`, `fullstack`, `ai`, `android`).
 - **Colours** → the CSS variables at the top of `assets/css/style.css` (teal `--accent`, coral `--accent-2`).
 
 ## Publishing
